@@ -1,0 +1,15 @@
+version: '3'
+
+services:
+  node-app:
+    build: .
+    container_name: "node-app-container"
+    volumes:
+      - ./src:/app/src
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=ref
+    env_file:
+      - ./.env
+      
